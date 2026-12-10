@@ -1,0 +1,72 @@
+# Storage-focused size windows (MB/min). Low min so small x265 encodes
+# pass; max caps file sizes, while preferred is a ranking target, not a cap.
+quality_definition:
+  qualities:
+    - quality: Bluray-720p
+      min: 4
+      preferred: 15
+      max: 40
+    - quality: WEBDL-720p
+      min: 4
+      preferred: 15
+      max: 40
+    - quality: WEBRip-720p
+      min: 4
+      preferred: 15
+      max: 40
+    - quality: Bluray-1080p
+      min: 5
+      preferred: 25
+      max: 85
+    - quality: WEBDL-1080p
+      min: 5
+      preferred: 25
+      max: 85
+    - quality: WEBRip-1080p
+      min: 5
+      preferred: 25
+      max: 85
+    - quality: Bluray-2160p
+      min: 15
+      preferred: 90
+      max: 300
+    - quality: WEBDL-2160p
+      min: 15
+      preferred: 90
+      max: 300
+    - quality: WEBRip-2160p
+      min: 15
+      preferred: 90
+      max: 300
+
+custom_formats:
+  # x265 (HD): use a positive score to favor space-efficient encodes
+  # over same-quality x264, subject to the other custom-format scores.
+  - trash_ids:
+      - dc98083864ea246d05a42df0d05f81cc
+    assign_scores_to:
+      - name: "[German] 720p"
+        score: 1500
+      - name: "[German] 1080p"
+        score: 1500
+      - name: "[German] 2160p"
+        score: 1500
+      - name: "[English] 720p"
+        score: 1500
+      - name: "[English] 1080p"
+        score: 1500
+      - name: "[English] 2160p"
+        score: 1500
+
+  # German Microsized: soften the -35000 penalty to a mild negative so
+  # these releases remain an option for hard-to-find titles rather than
+  # being excluded. Leave the separate German LQ exclusions unchanged.
+  - trash_ids:
+      - 03c430f326f10a27a9739b8bc83c30e4
+    assign_scores_to:
+      - name: "[German] 720p"
+        score: -500
+      - name: "[German] 1080p"
+        score: -500
+      - name: "[German] 2160p"
+        score: -500

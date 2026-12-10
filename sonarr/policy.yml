@@ -1,0 +1,76 @@
+# Sizes are global per quality in Sonarr v4 and Radarr, in MB/min.
+# Min/max reject releases; preferred is a ranking target, not a hard cap.
+quality_definition:
+  qualities:
+    - quality: Bluray-720p
+      min: 2
+      preferred: 10
+      max: 40
+    - quality: WEBDL-720p
+      min: 2
+      preferred: 10
+      max: 40
+    - quality: WEBRip-720p
+      min: 2
+      preferred: 10
+      max: 40
+    - quality: Bluray-1080p
+      min: 3
+      preferred: 20
+      max: 85
+    - quality: WEBDL-1080p
+      min: 3
+      preferred: 20
+      max: 85
+    - quality: WEBRip-1080p
+      min: 3
+      preferred: 20
+      max: 85
+    - quality: Bluray-2160p
+      min: 8
+      preferred: 60
+      max: 300
+    - quality: WEBDL-2160p
+      min: 8
+      preferred: 60
+      max: 300
+    - quality: WEBRip-2160p
+      min: 8
+      preferred: 60
+      max: 300
+
+custom_formats:
+  - trash_ids:
+      - 47435ece6b99a0b477caf360e79ba0bb # x265 (HD)
+    assign_scores_to:
+      - name: "[German] 720p"
+        score: 1500
+      - name: "[German] 720p + SD"
+        score: 1500
+      - name: "[German] 1080p"
+        score: 1500
+      - name: "[German] 2160p"
+        score: 1500
+      - name: "[English] 720p"
+        score: 1500
+      - name: "[English] 720p + SD"
+        score: 1500
+      - name: "[English] 1080p"
+        score: 1500
+      - name: "[English] 2160p"
+        score: 1500
+
+  # German Microsized: soften the -35000 penalty to a mild negative so
+  # these releases remain an option for hard-to-find titles rather than
+  # being excluded. Leave the separate German LQ exclusions unchanged.
+  - trash_ids:
+      - 237eda4ef550a97da2c9d87b437e500b
+    assign_scores_to:
+      - name: "[German] 720p"
+        score: -500
+      - name: "[German] 720p + SD"
+        score: -500
+      - name: "[German] 1080p"
+        score: -500
+      - name: "[German] 2160p"
+        score: -500
