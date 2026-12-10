@@ -1,43 +1,27 @@
 {
-  "trash_id": "b2d8ef31a4c05f729d16ba3e5c8f1f24",
-  "name": "[German] 720p + SD",
-  "trash_description": "German storage-focused profile for long-running shows with SD-era backlogs:<br>- Target: 720p (Bluray + WEB), cutoff<br>- Fallback: 1080p allowed below target<br>- SD (DVD/SDTV/480p/576p) allowed at the bottom for episodes that only exist in SD",
+  "trash_id": "b2d8ef31a4c05f729d16ba3e5c8f1f29",
+  "name": "[German] SD",
+  "trash_description": "German explicitly selected SD profile:<br>- DVD, SDTV and 480p/576p Bluray + WEB compete in one quality group<br>- No HD qualities",
   "group": 11,
   "trash_score_set": "german",
   "upgradeAllowed": true,
-  "cutoff": "Merged 720p",
+  "cutoff": "Merged SD",
   "minFormatScore": 0,
   "cutoffFormatScore": 35000,
   "minUpgradeFormatScore": 1,
   "items": [
     {
-      "name": "Merged 720p",
+      "name": "Merged SD",
       "allowed": true,
-      "items": ["Bluray-720p", "WEBDL-720p", "WEBRip-720p"]
-    },
-    {
-      "name": "Fallback 1080p",
-      "allowed": true,
-      "items": ["Bluray-1080p", "WEBDL-1080p", "WEBRip-1080p"]
-    },
-    {
-      "name": "Fallback SD",
-      "allowed": true,
-      "items": ["Bluray-576p", "Bluray-480p", "DVD", "WEBDL-480p", "WEBRip-480p", "SDTV"]
-    },
-    { "name": "Bluray-2160p Remux", "allowed": false },
-    { "name": "Bluray-2160p", "allowed": false },
-    {
-      "name": "WEB 2160p",
-      "allowed": false,
-      "items": ["WEBDL-2160p", "WEBRip-2160p"]
-    },
-    { "name": "HDTV-2160p", "allowed": false },
-    { "name": "Bluray-1080p Remux", "allowed": false },
-    { "name": "Raw-HD", "allowed": false },
-    { "name": "HDTV-1080p", "allowed": false },
-    { "name": "HDTV-720p", "allowed": false },
-    { "name": "Unknown", "allowed": false }
+      "items": [
+        "Bluray-576p",
+        "Bluray-480p",
+        "DVD",
+        "WEBDL-480p",
+        "WEBRip-480p",
+        "SDTV"
+      ]
+    }
   ],
   "formatItems": {
     "German 1080p Booster": "9aa0ca0d2d66b6f6ee51fc630f46cf6f",

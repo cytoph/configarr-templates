@@ -1,47 +1,20 @@
 {
   "trash_id": "b2d8ef31a4c05f729d16ba3e5c8f1f21",
-  "name": "[German] 720p",
-  "trash_description": "German storage-focused profile:<br>- Target: 720p (Bluray + WEB), cutoff<br>- Fallback: 1080p allowed below target",
+  "name": "[German] Compact",
+  "trash_description": "German compact HD profile:<br>- 720p and 1080p Bluray + WEB compete in one quality group<br>- No automatic SD fallback",
   "group": 11,
   "trash_score_set": "german",
   "upgradeAllowed": true,
-  "cutoff": "Merged 720p",
+  "cutoff": "Merged Compact",
   "minFormatScore": 0,
   "cutoffFormatScore": 35000,
   "minUpgradeFormatScore": 1,
   "items": [
     {
-      "name": "Merged 720p",
+      "name": "Merged Compact",
       "allowed": true,
-      "items": ["Bluray-720p", "WEBDL-720p", "WEBRip-720p"]
-    },
-    {
-      "name": "Fallback 1080p",
-      "allowed": true,
-      "items": ["Bluray-1080p", "WEBDL-1080p", "WEBRip-1080p"]
-    },
-    { "name": "Bluray-2160p Remux", "allowed": false },
-    { "name": "Bluray-2160p", "allowed": false },
-    {
-      "name": "WEB 2160p",
-      "allowed": false,
-      "items": ["WEBDL-2160p", "WEBRip-2160p"]
-    },
-    { "name": "HDTV-2160p", "allowed": false },
-    { "name": "Bluray-1080p Remux", "allowed": false },
-    { "name": "Raw-HD", "allowed": false },
-    { "name": "HDTV-1080p", "allowed": false },
-    { "name": "HDTV-720p", "allowed": false },
-    { "name": "Bluray-576p", "allowed": false },
-    { "name": "Bluray-480p", "allowed": false },
-    { "name": "DVD", "allowed": false },
-    {
-      "name": "WEB 480p",
-      "allowed": false,
-      "items": ["WEBDL-480p", "WEBRip-480p"]
-    },
-    { "name": "SDTV", "allowed": false },
-    { "name": "Unknown", "allowed": false }
+      "items": ["Bluray-720p", "WEBDL-720p", "WEBRip-720p", "Bluray-1080p", "WEBDL-1080p", "WEBRip-1080p"]
+    }
   ],
   "formatItems": {
     "German 1080p Booster": "9aa0ca0d2d66b6f6ee51fc630f46cf6f",

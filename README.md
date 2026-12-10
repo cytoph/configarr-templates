@@ -8,16 +8,20 @@ Quality profiles and size/scoring policies for Sonarr and Radarr, loaded through
 Both [Radarr](radarr/) and [Sonarr](sonarr/) have German and English variants of
 these profiles:
 
-| Profile | Preferred resolution | Lower-ranked fallback |
-| --- | --- | --- |
-| 720p | 720p | 1080p |
-| 1080p | 1080p | 720p |
-| 2160p | 2160p | 1080p |
-| 720p + SD (Sonarr only) | 720p | 1080p, then SD |
+| Profile | Accepted qualities |
+| --- | --- |
+| Compact | 720p and 1080p Bluray, WEBDL, WEBRip in one group |
+| 1080p | 1080p Bluray, WEBDL, WEBRip |
+| 2160p | 2160p Bluray, WEBDL, WEBRip |
+| SD | 480p/576p Bluray, 480p WEBDL/WEBRip, DVD, SDTV in one group |
 
-Each HD resolution groups Bluray, WEBDL and WEBRip together. The 720p profiles
-rank 720p above 1080p; they do not let the two resolutions compete on codec or
-file size alone. The target resolution is the quality upgrade cutoff.
+Compact lets accepted 720p and 1080p releases compete on custom-format scores,
+including the x265 preference, without a separate resolution rank.
+
+No profile automatically falls back outside its accepted qualities. Choose
+lower-resolution exceptions through interactive search, using manual import if
+needed. Keep the target profile assigned for later eligible upgrades, or select
+SD explicitly when SD is the intended target.
 
 ## Usage
 
@@ -36,16 +40,16 @@ radarr:
     base_url: "<RADARR_URL>"
     api_key: "<API_KEY>"
     include:
-      - template: https://raw.githubusercontent.com/cytoph/configarr-templates/refs/heads/main/radarr/german-720p.json
+      - template: https://raw.githubusercontent.com/cytoph/configarr-templates/refs/heads/main/radarr/german-compact.json
         source: TRASH
       - ... # Add the remaining profile includes here, before the policy.
       - template: https://raw.githubusercontent.com/cytoph/configarr-templates/refs/heads/main/radarr/policy.yml
         source: RECYCLARR
 ```
 
-For Sonarr, use the same structure under `sonarr`, with Sonarr's service URL,
-secret and template URLs. Include its additional German and English
-`720p-sd.json` profiles before [sonarr/policy.yml](sonarr/policy.yml).
+Include all profiles referenced by the policy.
+For Sonarr, use the same structure under `sonarr`, with Sonarr's
+service URL, secret and template URLs, followed by [sonarr/policy.yml](sonarr/policy.yml).
 List all includes in the consuming configuration; Configarr does not load
 nested includes from templates.
 
@@ -61,20 +65,24 @@ for the supported formats and configuration options.
 
 | Application | Resolution | Minimum | Preferred | Maximum |
 | --- | --- | ---: | ---: | ---: |
-| Radarr | 720p | 4 | 15 | 40 |
-| Radarr | 1080p | 5 | 25 | 85 |
-| Radarr | 2160p | 15 | 90 | 300 |
-| Sonarr | 720p | 2 | 10 | 40 |
-| Sonarr | 1080p | 3 | 20 | 85 |
-| Sonarr | 2160p | 8 | 60 | 300 |
+| Radarr | SD | 1 | 10 | 60 |
+| Radarr | 720p | 4 | 15 | 120 |
+| Radarr | 1080p | 5 | 25 | 200 |
+| Radarr | 2160p | 15 | 90 | 600 |
+| Sonarr | SD | 1 | 8 | 60 |
+| Sonarr | 720p | 2 | 10 | 120 |
+| Sonarr | 1080p | 3 | 20 | 200 |
+| Sonarr | 2160p | 8 | 60 | 600 |
 
-Values are MB/min, applied to Bluray, WEBDL and WEBRip at each resolution. On Sonarr
-v4 and Radarr these definitions are global per quality, not per profile. Minimum
+Values are MB/min, applied to the accepted qualities listed above. In Sonarr
+and Radarr these definitions are global per quality, not per profile. Minimum
 and maximum are rejection limits. Preferred size is a ranking target, not a hard
-cap or a guarantee that the smallest release wins.
+cap or a guarantee that the smallest release wins. Maxima are safety ceilings,
+not everyday size budgets; acceptable larger releases can still be selected.
 
 - x265 (HD) scores `1500` in the German and English profiles.
 - German Microsized scores `0` in the German profiles, with no penalty for this group classification.
+- Compact neutralizes the German 1080p Booster, 1080p and 720p scores so resolution bonuses do not bias its shared group.
 - Other custom formats use the profile defaults, including language preferences and low-quality exclusions.
 
 The size limits and score assignments are defined in [radarr/policy.yml](radarr/policy.yml)

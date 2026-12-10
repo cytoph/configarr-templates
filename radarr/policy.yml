@@ -1,43 +1,67 @@
-# Storage-focused size windows (MB/min). Low min so small x265 encodes
-# pass; max caps file sizes, while preferred is a ranking target, not a cap.
+# Global sizes in MB/min: meaningful floors, compact preferred targets,
+# and generous safety ceilings rather than everyday file-size budgets.
 quality_definition:
   qualities:
     - quality: Bluray-720p
       min: 4
       preferred: 15
-      max: 40
+      max: 120
     - quality: WEBDL-720p
       min: 4
       preferred: 15
-      max: 40
+      max: 120
     - quality: WEBRip-720p
       min: 4
       preferred: 15
-      max: 40
+      max: 120
     - quality: Bluray-1080p
       min: 5
       preferred: 25
-      max: 85
+      max: 200
     - quality: WEBDL-1080p
       min: 5
       preferred: 25
-      max: 85
+      max: 200
     - quality: WEBRip-1080p
       min: 5
       preferred: 25
-      max: 85
+      max: 200
     - quality: Bluray-2160p
       min: 15
       preferred: 90
-      max: 300
+      max: 600
     - quality: WEBDL-2160p
       min: 15
       preferred: 90
-      max: 300
+      max: 600
     - quality: WEBRip-2160p
       min: 15
       preferred: 90
-      max: 300
+      max: 600
+    - quality: Bluray-576p
+      min: 1
+      preferred: 10
+      max: 60
+    - quality: Bluray-480p
+      min: 1
+      preferred: 10
+      max: 60
+    - quality: DVD
+      min: 1
+      preferred: 10
+      max: 60
+    - quality: WEBDL-480p
+      min: 1
+      preferred: 10
+      max: 60
+    - quality: WEBRip-480p
+      min: 1
+      preferred: 10
+      max: 60
+    - quality: SDTV
+      min: 1
+      preferred: 10
+      max: 60
 
 custom_formats:
   # x265 (HD): use a positive score to favor space-efficient encodes
@@ -45,13 +69,17 @@ custom_formats:
   - trash_ids:
       - dc98083864ea246d05a42df0d05f81cc
     assign_scores_to:
-      - name: "[German] 720p"
+      - name: "[German] Compact"
+        score: 1500
+      - name: "[German] SD"
         score: 1500
       - name: "[German] 1080p"
         score: 1500
       - name: "[German] 2160p"
         score: 1500
-      - name: "[English] 720p"
+      - name: "[English] Compact"
+        score: 1500
+      - name: "[English] SD"
         score: 1500
       - name: "[English] 1080p"
         score: 1500
@@ -63,9 +91,21 @@ custom_formats:
   - trash_ids:
       - 03c430f326f10a27a9739b8bc83c30e4
     assign_scores_to:
-      - name: "[German] 720p"
+      - name: "[German] Compact"
+        score: 0
+      - name: "[German] SD"
         score: 0
       - name: "[German] 1080p"
         score: 0
       - name: "[German] 2160p"
+        score: 0
+
+  # Resolution-only bonuses must not bias Compact's shared HD group.
+  # Preserve the separate audio-language scores and strict-profile defaults.
+  - trash_ids:
+      - 3bc8df3a71baaac60a31ef696ea72d36 # German 1080p Booster
+      - 820b09bb9acbfde9c35c71e0e565dad8 # 1080p
+      - b2be17d608fc88818940cd1833b0b24c # 720p
+    assign_scores_to:
+      - name: "[German] Compact"
         score: 0

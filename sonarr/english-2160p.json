@@ -1,7 +1,7 @@
 {
   "trash_id": "b2d8ef31a4c05f729d16ba3e5c8f1f27",
   "name": "[English] 2160p",
-  "trash_description": "English storage-focused profile for shows without a German dub:<br>- Target: 2160p (Bluray + WEB), cutoff<br>- Fallback: 1080p allowed below target",
+  "trash_description": "English storage-focused profile for shows without a German dub:<br>- Target: 2160p (Bluray + WEB), cutoff<br>- No automatic lower-resolution fallback",
   "group": 11,
   "upgradeAllowed": true,
   "cutoff": "Merged 2160p",
@@ -13,34 +13,7 @@
       "name": "Merged 2160p",
       "allowed": true,
       "items": ["Bluray-2160p", "WEBDL-2160p", "WEBRip-2160p"]
-    },
-    {
-      "name": "Fallback 1080p",
-      "allowed": true,
-      "items": ["Bluray-1080p", "WEBDL-1080p", "WEBRip-1080p"]
-    },
-    { "name": "Bluray-2160p Remux", "allowed": false },
-    { "name": "HDTV-2160p", "allowed": false },
-    { "name": "Bluray-1080p Remux", "allowed": false },
-    { "name": "Raw-HD", "allowed": false },
-    { "name": "HDTV-1080p", "allowed": false },
-    { "name": "Bluray-720p", "allowed": false },
-    {
-      "name": "WEB 720p",
-      "allowed": false,
-      "items": ["WEBDL-720p", "WEBRip-720p"]
-    },
-    { "name": "HDTV-720p", "allowed": false },
-    { "name": "Bluray-576p", "allowed": false },
-    { "name": "Bluray-480p", "allowed": false },
-    { "name": "DVD", "allowed": false },
-    {
-      "name": "WEB 480p",
-      "allowed": false,
-      "items": ["WEBDL-480p", "WEBRip-480p"]
-    },
-    { "name": "SDTV", "allowed": false },
-    { "name": "Unknown", "allowed": false }
+    }
   ],
   "formatItems": {
     "HD Bluray Tier 01": "d6819cba26b1a6508138d25fb5e32293",
