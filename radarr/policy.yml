@@ -58,15 +58,14 @@ custom_formats:
       - name: "[English] 2160p"
         score: 1500
 
-  # German Microsized: soften the -35000 penalty to a mild negative so
-  # these releases remain an option for hard-to-find titles rather than
-  # being excluded. Leave the separate German LQ exclusions unchanged.
+  # German Microsized: do not penalize releases for this group classification.
+  # Leave the separate German LQ exclusions unchanged.
   - trash_ids:
       - 03c430f326f10a27a9739b8bc83c30e4
     assign_scores_to:
       - name: "[German] 720p"
-        score: -500
+        score: 0
       - name: "[German] 1080p"
-        score: -500
+        score: 0
       - name: "[German] 2160p"
-        score: -500
+        score: 0

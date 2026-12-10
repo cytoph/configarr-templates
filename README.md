@@ -74,7 +74,7 @@ and maximum are rejection limits. Preferred size is a ranking target, not a hard
 cap or a guarantee that the smallest release wins.
 
 - x265 (HD) scores `1500` in the German and English profiles.
-- German Microsized scores `-500` in the German profiles.
+- German Microsized scores `0` in the German profiles, with no penalty for this group classification.
 - Other custom formats use the profile defaults, including language preferences and low-quality exclusions.
 
 The size limits and score assignments are defined in [radarr/policy.yml](radarr/policy.yml)
