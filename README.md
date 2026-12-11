@@ -5,8 +5,7 @@ Quality profiles and size/scoring policies for Sonarr and Radarr, loaded through
 
 ## Profiles
 
-Both [Radarr](radarr/) and [Sonarr](sonarr/) have German and English variants of
-these profiles:
+Both Radarr and Sonarr have German and English variants of these profiles:
 
 | Profile | Accepted qualities |
 | --- | --- |
@@ -25,14 +24,10 @@ SD explicitly when SD is the intended target.
 
 ## Usage
 
-Include the profile JSON URLs with `source: TRASH`, then the application's policy
-URL with `source: RECYCLARR`. Later policy scores override the profile defaults.
-The policies target the profile names used here; keep those names when using the
-policies unchanged.
-
-This abbreviated example shows the include order for Radarr. Replace the
-placeholders with your instance settings; the API key can also use Configarr's
-`!secret` syntax.
+Include one complete release asset per application with `source: RECYCLARR`.
+Keep the profile names unchanged so score assignments match. Replace the
+whole-value placeholders below with your instance settings; API keys can also
+use Configarr's `!secret` syntax.
 
 ```yaml
 radarr:
@@ -40,23 +35,22 @@ radarr:
     base_url: "<RADARR_URL>"
     api_key: "<API_KEY>"
     include:
-      - template: https://raw.githubusercontent.com/cytoph/configarr-templates/refs/heads/main/radarr/german-compact.json
-        source: TRASH
-      - ... # Add the remaining profile includes here, before the policy.
-      - template: https://raw.githubusercontent.com/cytoph/configarr-templates/refs/heads/main/radarr/policy.yml
+      - template: https://github.com/cytoph/configarr-templates/releases/latest/download/radarr.yml
+        source: RECYCLARR
+sonarr:
+  series:
+    base_url: "<SONARR_URL>"
+    api_key: "<API_KEY>"
+    include:
+      - template: https://github.com/cytoph/configarr-templates/releases/latest/download/sonarr.yml
         source: RECYCLARR
 ```
 
-Include all profiles referenced by the policy.
-For Sonarr, use the same structure under `sonarr`, with Sonarr's
-service URL, secret and template URLs, followed by [sonarr/policy.yml](sonarr/policy.yml).
-List all includes in the consuming configuration; Configarr does not load
-nested includes from templates.
-
-The URLs track `main`, so published changes take effect on the next Configarr run.
+These URLs track the latest published release, not unbuilt source on `main`.
+Each asset contains the profiles, size policy and score assignments without nested includes.
+Publish a release before consuming these URLs. Published changes take effect on the next Configarr run.
 The consumer must trigger or schedule that run; publishing alone does not run
-Configarr. Publish new templates before referencing them, and check sync logs
-for failed URL includes.
+Configarr. Check sync logs for failed URL includes.
 
 See [Configarr's template documentation](https://configarr.de/docs/configuration/config-file/#templates)
 for the supported formats and configuration options.
@@ -85,5 +79,32 @@ not everyday size budgets; acceptable larger releases can still be selected.
 - Compact neutralizes the German 1080p Booster, 1080p and 720p scores so resolution bonuses do not bias its shared group.
 - Other custom formats use the profile defaults, including language preferences and low-quality exclusions.
 
-The size limits and score assignments are defined in [radarr/policy.yml](radarr/policy.yml)
-and [sonarr/policy.yml](sonarr/policy.yml).
+## Build and validate
+
+[source/profiles.json](source/profiles.json) stores shared quality groups,
+variants, languages, profile defaults and per-application custom-format groups,
+match-based format selections, score rules and size settings. An empty `match`
+applies to every profile; `language` and `variant` select source keys.
+Configarr's YAML profiles are matched by name. Default scores still come from
+TRaSH custom formats and the German `score_set`, not a generator network fetch.
+
+Run the file-based generator with the .NET 10 SDK:
+
+```sh
+dotnet run tools/generate.cs
+```
+
+Output is `build/radarr.yml` and `build/sonarr.yml`, ignored by Git and overwritten
+on each run. Select another directory with `dotnet run tools/generate.cs -- <OUTPUT_DIRECTORY>`.
+
+The generator parses each serialized template with YamlDotNet before writing it.
+The [workflow](.github/workflows/templates.yml) builds and runs the same generator.
+Validation checks YAML syntax only, not Configarr semantics, upstream schemas or
+live Sonarr/Radarr behavior.
+
+## Releases
+
+Pull requests build and validate only. Pushes to `main` also publish validated
+assets through GitHub CLI. Publication is serialized and skips superseded
+revisions. Both assets upload to a draft before it becomes the latest release.
+A failed build or validation leaves the previous release available.

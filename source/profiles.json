@@ -1,0 +1,270 @@
+{
+  "quality_groups": {
+    "720p": ["Bluray-720p", "WEBDL-720p", "WEBRip-720p"],
+    "1080p": ["Bluray-1080p", "WEBDL-1080p", "WEBRip-1080p"],
+    "2160p": ["Bluray-2160p", "WEBDL-2160p", "WEBRip-2160p"],
+    "sd": ["Bluray-576p", "Bluray-480p", "DVD", "WEBDL-480p", "WEBRip-480p", "SDTV"]
+  },
+  "variants": {
+    "Compact": ["720p", "1080p"],
+    "SD": ["sd"],
+    "1080p": ["1080p"],
+    "2160p": ["2160p"]
+  },
+  "languages": {
+    "German": {
+      "upgrade_score": 35000,
+      "score_set": "german"
+    },
+    "English": {
+      "upgrade_score": 10000
+    }
+  },
+  "profile_defaults": {
+    "min_format_score": 0,
+    "upgrade": {
+      "allowed": true,
+      "min_format_score": 1
+    },
+    "quality_sort": "top"
+  },
+  "applications": {
+    "radarr": {
+      "profile_defaults": {
+        "language": "Any"
+      },
+      "format_groups": {
+        "base": {
+          "Line/Mic Dubbed": "c465ccc73923871b3eb1802042331306",
+          "HD Bluray Tier 01": "ed27ebfef2f323e964fb1f61391bcb35",
+          "HD Bluray Tier 02": "c20c8647f2746a1f4c4262b0fbbeeeae",
+          "HD Bluray Tier 03": "5608c71bcebba0a5e666223bae8c9227",
+          "WEB Tier 01": "c20f169ef63c5f40c2def54abaf4438e",
+          "WEB Tier 02": "403816d65392c79236dcb6dd591aeda4",
+          "WEB Tier 03": "af94e0fe497124d1f9ce732069ec8c3b",
+          "Repack/Proper": "e7718d7a3ce595f289bfee26adc178f5",
+          "Repack2": "ae43b294509409a6a13919dedd4764c4",
+          "Repack3": "5caaaa1c08c1742aa4342d8c4cc463f2",
+          "BR-DISK": "ed38b889b31be83fda192888e2286d83",
+          "Generated Dynamic HDR": "e6886871085226c3da1830830146846c",
+          "LQ": "90a6f9a284dff5103f6346090e6280c8",
+          "LQ (Release Title)": "e204b80c87be9497a8a6eaff48f72905",
+          "3D": "b8cd450cbfa689c0259a01d9e29ba3d6",
+          "Extras": "0a3f082873eb454bde444150b70253cc",
+          "AV1": "cae4ca30163749b891686f95532519bd"
+        },
+        "german_additions": {
+          "German 1080p Booster": "3bc8df3a71baaac60a31ef696ea72d36",
+          "1080p": "820b09bb9acbfde9c35c71e0e565dad8",
+          "720p": "b2be17d608fc88818940cd1833b0b24c",
+          "German": "86bc3115eb4e9873ac96904a4a68e19e",
+          "German DL": "f845be10da4f442654c13e1f2c3d6cd5",
+          "German DL (undefined)": "6aad77771dabe9d3e9d7be86f310b867",
+          "Not German or English": "4eadb75fb23d09dfc0a8e3f687e72287",
+          "German Bluray Tier 01": "54795711b78ea87e56127928c423689b",
+          "German Bluray Tier 02": "1bfc773c53283d47c68e535811da30b7",
+          "German Bluray Tier 03": "aee01d40cd1bf4bcded81ee62f0f3659",
+          "German Web Tier 01": "a2ab25194f463f057a5559c03c84a3df",
+          "German Web Tier 02": "08d120d5a003ec4954b5b255c0691d79",
+          "German Web Tier 03": "439f9d71becaed589058ec949e037ff3",
+          "German Scene": "2d136d4e33082fe573d06b1f237c40dd",
+          "German LQ": "263943bc5d99550c68aad0c4278ba1c7",
+          "German LQ (release title)": "a826ee9e46607bc61795c85a6f2b1279",
+          "German Microsized": "03c430f326f10a27a9739b8bc83c30e4"
+        },
+        "uhd": {
+          "UHD Bluray Tier 01": "4d74ac4c4db0b64bff6ce0cffef99bf0",
+          "UHD Bluray Tier 02": "a58f517a70193f8e578056642178419d",
+          "UHD Bluray Tier 03": "e71939fae578037e7aed3ee219bbe7c1"
+        },
+        "german_uhd": {
+          "German 2160p Booster": "cc7b1e64e2513a6a271090cdfafaeb55",
+          "2160p": "fb392fb0d61a010ae38e49ceaa24a1ef"
+        },
+        "score_only": {
+          "x265 (HD)": "dc98083864ea246d05a42df0d05f81cc"
+        }
+      },
+      "format_selections": [
+        {
+          "match": {},
+          "groups": ["base"]
+        },
+        {
+          "match": {
+            "language": "German"
+          },
+          "groups": ["german_additions"]
+        },
+        {
+          "match": {
+            "language": "English",
+            "variant": "2160p"
+          },
+          "groups": ["uhd"]
+        },
+        {
+          "match": {
+            "language": "German",
+            "variant": "2160p"
+          },
+          "groups": ["german_uhd", "uhd"]
+        }
+      ],
+      "sizes": {
+        "720p": {
+          "min": 4,
+          "preferred": 15,
+          "max": 120
+        },
+        "1080p": {
+          "min": 5,
+          "preferred": 25,
+          "max": 200
+        },
+        "2160p": {
+          "min": 15,
+          "preferred": 90,
+          "max": 600
+        },
+        "sd": {
+          "min": 1,
+          "preferred": 10,
+          "max": 60
+        }
+      },
+      "score_rules": [
+        {
+          "formats": ["x265 (HD)"],
+          "match": {},
+          "score": 1500
+        },
+        {
+          "formats": ["German Microsized"],
+          "match": {
+            "language": "German"
+          },
+          "score": 0
+        },
+        {
+          "formats": ["German 1080p Booster", "1080p", "720p"],
+          "match": {
+            "language": "German",
+            "variant": "Compact"
+          },
+          "score": 0
+        }
+      ]
+    },
+    "sonarr": {
+      "profile_defaults": {},
+      "format_groups": {
+        "base": {
+          "HD Bluray Tier 01": "d6819cba26b1a6508138d25fb5e32293",
+          "HD Bluray Tier 02": "c2216b7b8aa545dc1ce8388c618f8d57",
+          "WEB Tier 01": "e6258996055b9fbab7e9cb2f75819294",
+          "WEB Tier 02": "58790d4e2fdcd9733aa7ae68ba2bb503",
+          "WEB Tier 03": "d84935abd3f8556dcd51d4f27e22d0a6",
+          "Repack/Proper": "ec8fa7296b64e8cd390a1600981f3923",
+          "Repack v2": "eb3d5cc0a2be0db205fb823640db6a3c",
+          "Repack v3": "44e7c4de10ae50265753082e5dc76047",
+          "BR-DISK": "85c61753df5da1fb2aab6f2a47426b09",
+          "LQ": "9c11cd3f07101cdba90a2d81cf0e56b4",
+          "LQ (Release Title)": "e2315f990da2e2cbfc9fa5b7a6fcfe48",
+          "Extras": "fbcb31d8dabd2a319072b84fc0b7249c",
+          "AV1": "15a05bc7c1a36e2b57fd628f8977e2fc",
+          "Upscaled": "23297a736ca77c0fc8e70f8edd7ee56c"
+        },
+        "german_additions": {
+          "German 1080p Booster": "9aa0ca0d2d66b6f6ee51fc630f46cf6f",
+          "1080p": "290078c8b266272a5cc8e251b5e2eb0b",
+          "720p": "c99279ee27a154c2f20d1d505cc99e25",
+          "German": "8a9fcdbb445f2add0505926df3bb7b8a",
+          "German DL": "ed51973a811f51985f14e2f6f290e47a",
+          "German DL (undefined)": "c5dd0fd675f85487ad5bdf97159180bd",
+          "Not German or English": "133589380b89f8f8394320901529bac1",
+          "German Bluray Tier 01": "7940b2fb0278f27cf4f70187f2be95d6",
+          "German Bluray Tier 02": "83b336a90d90d6b35ca673b007f80661",
+          "German Bluray Tier 03": "d8f8e1539827967e0e564833e6c08d33",
+          "German Web Tier 01": "68be37323132b35cf333c81a2ac8fc16",
+          "German Web Tier 02": "f51b96a50b0e6196cb69724b7833d837",
+          "German Web Tier 03": "bda67c2c0aae257308a4723d92475b86",
+          "German Scene": "c2eec878fa1989599c226ce4c287d6a7",
+          "German LQ": "a6a6c33d057406aaad978a6902823c35",
+          "German LQ (release title)": "d80c9f7cd2aad50271f1bd4e53125778",
+          "German Microsized": "237eda4ef550a97da2c9d87b437e500b"
+        },
+        "german_uhd": {
+          "German 2160p Booster": "b493cd40d8a3bbf2839127a706bdb673",
+          "2160p": "1bef6c151fa35093015b0bfef18279e5"
+        },
+        "score_only": {
+          "x265 (HD)": "47435ece6b99a0b477caf360e79ba0bb"
+        }
+      },
+      "format_selections": [
+        {
+          "match": {},
+          "groups": ["base"]
+        },
+        {
+          "match": {
+            "language": "German"
+          },
+          "groups": ["german_additions"]
+        },
+        {
+          "match": {
+            "language": "German",
+            "variant": "2160p"
+          },
+          "groups": ["german_uhd"]
+        }
+      ],
+      "sizes": {
+        "720p": {
+          "min": 2,
+          "preferred": 10,
+          "max": 120
+        },
+        "1080p": {
+          "min": 3,
+          "preferred": 20,
+          "max": 200
+        },
+        "2160p": {
+          "min": 8,
+          "preferred": 60,
+          "max": 600
+        },
+        "sd": {
+          "min": 1,
+          "preferred": 8,
+          "max": 60
+        }
+      },
+      "score_rules": [
+        {
+          "formats": ["x265 (HD)"],
+          "match": {},
+          "score": 1500
+        },
+        {
+          "formats": ["German Microsized"],
+          "match": {
+            "language": "German"
+          },
+          "score": 0
+        },
+        {
+          "formats": ["German 1080p Booster", "1080p", "720p"],
+          "match": {
+            "language": "German",
+            "variant": "Compact"
+          },
+          "score": 0
+        }
+      ]
+    }
+  }
+}

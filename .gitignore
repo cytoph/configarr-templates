@@ -36,3 +36,10 @@ $RECYCLE.BIN/
 # Local agent settings and working documents
 .claude/
 .superpowers/
+
+# Generated templates
+build/
+
+# .NET build outputs
+**/bin/
+**/obj/
