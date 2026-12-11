@@ -46,26 +46,57 @@ static Dictionary<string, object> Build(JsonElement data, JsonElement settings)
 {
     JsonElement groups = data.GetProperty("quality_groups");
     JsonElement defaults = data.GetProperty("profile_defaults");
+    JsonElement policy = data.GetProperty("language_policy");
+    JsonElement specificationDefaults = policy.GetProperty("specification_defaults");
+    int languageScore = policy.GetProperty("score").GetInt32();
     Dictionary<string, string> formatIds = settings.GetProperty("format_groups").EnumerateObject()
         .SelectMany(g => g.Value.EnumerateObject()).ToDictionary(p => p.Name, p => p.Value.GetString()!);
     List<Dictionary<string, object>> profiles = [];
     List<(string Language, string Variant, string Name)> selections = [];
     List<object> formats = [];
+    List<object> definitions = [];
 
     foreach (JsonProperty language in data.GetProperty("languages").EnumerateObject())
     {
+        List<object> specifications = [];
+
+        foreach (string requirement in Strings(language.Value.GetProperty("required_languages")))
+        {
+            specifications.Add(new Dictionary<string, object>
+            {
+                ["name"] = requirement,
+                ["implementation"] = specificationDefaults.GetProperty("implementation").GetString()!,
+                ["required"] = specificationDefaults.GetProperty("required").GetBoolean(),
+                ["negate"] = specificationDefaults.GetProperty("negate").GetBoolean(),
+                ["fields"] = new Dictionary<string, object>
+                {
+                    ["value"] = policy.GetProperty("requirements").GetProperty(requirement).GetProperty("value").GetInt32(),
+                    ["exceptLanguage"] = specificationDefaults.GetProperty("exceptLanguage").GetBoolean(),
+                },
+            });
+        }
+
+        definitions.Add(new Dictionary<string, object>
+        {
+            ["trash_id"] = language.Value.GetProperty("format_id").GetString()!,
+            ["name"] = language.Value.GetProperty("format_name").GetString()!,
+            ["trash_scores"] = new Dictionary<string, object> { ["default"] = languageScore },
+            ["includeCustomFormatWhenRenaming"] = policy.GetProperty("includeCustomFormatWhenRenaming").GetBoolean(),
+            ["specifications"] = specifications,
+        });
+
         foreach (JsonProperty variant in data.GetProperty("variants").EnumerateObject())
         {
             string name = $"[{language.Name}] {variant.Name}";
             Dictionary<string, object> profile = new()
             {
                 ["name"] = name,
-                ["min_format_score"] = defaults.GetProperty("min_format_score").GetInt32(),
+                ["min_format_score"] = languageScore + defaults.GetProperty("min_format_score").GetInt32(),
                 ["upgrade"] = new Dictionary<string, object>
                 {
                     ["allowed"] = defaults.GetProperty("upgrade").GetProperty("allowed").GetBoolean(),
                     ["until_quality"] = "Merged " + variant.Name,
-                    ["until_score"] = language.Value.GetProperty("upgrade_score").GetInt32(),
+                    ["until_score"] = languageScore + language.Value.GetProperty("upgrade_score").GetInt32(),
                     ["min_format_score"] = defaults.GetProperty("upgrade").GetProperty("min_format_score").GetInt32(),
                 },
                 ["qualities"] = (Dictionary<string, object>[])[new()
@@ -112,6 +143,16 @@ static Dictionary<string, object> Build(JsonElement data, JsonElement settings)
                 ["assign_scores_to"] = (Dictionary<string, object>[])[new() { ["name"] = name }],
             });
         }
+
+        formats.Add(new Dictionary<string, object>
+        {
+            ["trash_ids"] = (string[])[language.Value.GetProperty("format_id").GetString()!],
+            ["assign_scores_to"] = selections.Where(s => s.Language == language.Name).Select(s => new Dictionary<string, object>
+            {
+                ["name"] = s.Name,
+                ["score"] = languageScore,
+            }).ToArray(),
+        });
     }
 
     foreach (JsonElement rule in settings.GetProperty("score_rules").EnumerateArray())
@@ -151,6 +192,7 @@ static Dictionary<string, object> Build(JsonElement data, JsonElement settings)
     return new Dictionary<string, object>
     {
         ["quality_profiles"] = profiles,
+        ["customFormatDefinitions"] = definitions,
         ["custom_formats"] = formats,
         ["quality_definition"] = new Dictionary<string, object> { ["qualities"] = sizes },
     };
@@ -160,6 +202,11 @@ static string[] Strings(JsonElement element) => element.EnumerateArray().Select(
 
 static bool Matches(JsonElement match, string language, string variant)
 {
-    return (!match.TryGetProperty("language", out JsonElement selectedLanguage) || selectedLanguage.GetString() == language)
-        && (!match.TryGetProperty("variant", out JsonElement selectedVariant) || selectedVariant.GetString() == variant);
+    return (!match.TryGetProperty("language", out JsonElement selectedLanguage) || Contains(selectedLanguage, language))
+        && (!match.TryGetProperty("variant", out JsonElement selectedVariant) || Contains(selectedVariant, variant));
+}
+
+static bool Contains(JsonElement selector, string value)
+{
+    return selector.ValueKind == JsonValueKind.Array ? Strings(selector).Contains(value) : selector.GetString() == value;
 }

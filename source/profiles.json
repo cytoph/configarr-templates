@@ -12,12 +12,40 @@
     "2160p": ["2160p"]
   },
   "languages": {
+    "German + Original": {
+      "upgrade_score": 35000,
+      "score_set": "german",
+      "format_id": "configarr-audio-german-original",
+      "format_name": "Required Audio: German + Original",
+      "required_languages": ["German", "Original"]
+    },
     "German": {
       "upgrade_score": 35000,
-      "score_set": "german"
+      "score_set": "german",
+      "format_id": "configarr-audio-german",
+      "format_name": "Required Audio: German",
+      "required_languages": ["German"]
     },
     "English": {
-      "upgrade_score": 10000
+      "upgrade_score": 10000,
+      "format_id": "configarr-audio-english",
+      "format_name": "Required Audio: English",
+      "required_languages": ["English"]
+    }
+  },
+  "language_policy": {
+    "score": 100000,
+    "includeCustomFormatWhenRenaming": false,
+    "specification_defaults": {
+      "implementation": "LanguageSpecification",
+      "required": true,
+      "negate": false,
+      "exceptLanguage": false
+    },
+    "requirements": {
+      "German": { "value": 4 },
+      "English": { "value": 1 },
+      "Original": { "value": -2 }
     }
   },
   "profile_defaults": {
@@ -92,7 +120,7 @@
         },
         {
           "match": {
-            "language": "German"
+            "language": ["German + Original", "German"]
           },
           "groups": ["german_additions"]
         },
@@ -105,7 +133,7 @@
         },
         {
           "match": {
-            "language": "German",
+            "language": ["German + Original", "German"],
             "variant": "2160p"
           },
           "groups": ["german_uhd", "uhd"]
@@ -142,14 +170,14 @@
         {
           "formats": ["German Microsized"],
           "match": {
-            "language": "German"
+            "language": ["German + Original", "German"]
           },
           "score": 0
         },
         {
           "formats": ["German 1080p Booster", "1080p", "720p"],
           "match": {
-            "language": "German",
+            "language": ["German + Original", "German"],
             "variant": "Compact"
           },
           "score": 0
@@ -209,13 +237,13 @@
         },
         {
           "match": {
-            "language": "German"
+            "language": ["German + Original", "German"]
           },
           "groups": ["german_additions"]
         },
         {
           "match": {
-            "language": "German",
+            "language": ["German + Original", "German"],
             "variant": "2160p"
           },
           "groups": ["german_uhd"]
@@ -252,14 +280,14 @@
         {
           "formats": ["German Microsized"],
           "match": {
-            "language": "German"
+            "language": ["German + Original", "German"]
           },
           "score": 0
         },
         {
           "formats": ["German 1080p Booster", "1080p", "720p"],
           "match": {
-            "language": "German",
+            "language": ["German + Original", "German"],
             "variant": "Compact"
           },
           "score": 0

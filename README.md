@@ -5,7 +5,15 @@ Quality profiles and size/scoring policies for Sonarr and Radarr, loaded through
 
 ## Profiles
 
-Both Radarr and Sonarr have German and English variants of these profiles:
+Both Radarr and Sonarr offer these audio requirements:
+
+- `[German + Original]` requires German and the title's original audio (the default choice).
+- `[German]` requires German audio; `[English]` requires English audio for exceptions.
+
+Additional audio is welcome in every family; subtitles and player audio selection
+are outside this policy. Requirements use detected release languages and original-language
+metadata, not a guarantee of actual tracks. Unknown original language cannot satisfy
+Original; German audio satisfies both requirements when the original language is German.
 
 | Profile | Accepted qualities |
 | --- | --- |
@@ -74,17 +82,26 @@ and maximum are rejection limits. Preferred size is a ranking target, not a hard
 cap or a guarantee that the smallest release wins. Maxima are safety ceilings,
 not everyday size budgets; acceptable larger releases can still be selected.
 
-- x265 (HD) scores `1500` in the German and English profiles.
-- German Microsized scores `0` in the German profiles, with no penalty for this group classification.
+- x265 (HD) scores `1500` in every family.
+- Both German families share German scoring, including German low-quality exclusions.
+- German Microsized scores `0` in both German families, with no penalty for this group classification.
 - Compact neutralizes the German 1080p Booster, 1080p and 720p scores so resolution bonuses do not bias its shared group.
 - Other custom formats use the profile defaults, including language preferences and low-quality exclusions.
+
+One qualifying-audio custom format per family adds `100000`, with the same offset
+on the minimum and upgrade cutoff scores. Eligible releases retain their existing
+relative scoring and low-quality penalties; quality groups and size limits are unchanged.
+The bonus must exceed the sum of all other positive scores so they cannot admit
+releases missing required audio. Recheck that bound when upstream scores change.
 
 ## Build and validate
 
 [source/profiles.json](source/profiles.json) stores shared quality groups,
-variants, languages, profile defaults and per-application custom-format groups,
+variants, audio requirements and eligibility settings, profile defaults and per-application custom-format groups,
 match-based format selections, score rules and size settings. An empty `match`
-applies to every profile; `language` and `variant` select source keys.
+applies to every profile; `language` and `variant` select source keys with a string
+or an array. Language keys also provide profile display prefixes; custom-format
+names, IDs and shared requirement values live in the source data.
 Configarr's YAML profiles are matched by name. Default scores still come from
 TRaSH custom formats and the German `score_set`, not a generator network fetch.
 
