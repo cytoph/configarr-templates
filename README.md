@@ -22,8 +22,8 @@ Original; German audio satisfies both requirements when the original language is
 | 2160p | 2160p Bluray, WEBDL, WEBRip |
 | SD | 480p/576p Bluray, 480p WEBDL/WEBRip, DVD, SDTV in one group |
 
-Compact lets accepted 720p and 1080p releases compete on custom-format scores,
-including the x265 preference, without a separate resolution rank.
+Compact places accepted 720p and 1080p releases in one quality group without
+a resolution or codec bonus.
 
 No profile automatically falls back outside its accepted qualities. Choose
 lower-resolution exceptions through interactive search, using manual import if
@@ -82,17 +82,30 @@ and maximum are rejection limits. Preferred size is a ranking target, not a hard
 cap or a guarantee that the smallest release wins. Maxima are safety ceilings,
 not everyday size budgets; acceptable larger releases can still be selected.
 
-- x265 (HD) scores `1500` in every family.
-- Both German families share German scoring, including German low-quality exclusions.
-- German Microsized scores `0` in both German families, with no penalty for this group classification.
-- Compact neutralizes the German 1080p Booster, 1080p and 720p scores so resolution bonuses do not bias its shared group.
-- Other custom formats use the profile defaults, including language preferences and low-quality exclusions.
+TRaSH supplies custom-format detection rules; this repository supplies every score.
+Formats remain assigned even at `0`, so their matches remain visible. Updates to
+TRaSH detection rules still apply, but its recommended scores are not inherited.
 
-One qualifying-audio custom format per family adds `100000`, with the same offset
-on the minimum and upgrade cutoff scores. Eligible releases retain their existing
-relative scoring and low-quality penalties; quality groups and size limits are unchanged.
-The bonus must exceed the sum of all other positive scores so they cannot admit
-releases missing required audio. Recheck that bound when upstream scores change.
+| Custom formats | Score |
+| --- | ---: |
+| Required audio for the profile's family | +100000 |
+| Repack/Proper, second revision, third revision | +5 / +6 / +7 |
+| x265 (HD), release-group tiers, German Scene, German Microsized, additional language and resolution preferences | 0 |
+| LQ, LQ (Release Title), BR-DISK, Extras, AV1 | -35000 in German families; -10000 in English |
+| German LQ, German LQ (release title), Not German or English | -35000 in German families |
+| Line/Mic Dubbed and 3D (Radarr), Upscaled (Sonarr) | -35000 in German families; -10000 in English |
+| Generated Dynamic HDR (Radarr) | 0 in German families; -10000 in English |
+
+The minimum score is `100000`. Required audio supplies that score; correction
+bonuses cannot admit a release missing required audio or compensate for an exclusion.
+All profiles allow upgrades with a minimum score improvement of `1` and a cutoff
+of `100007`, the required-audio score plus the highest correction bonus. A smaller
+release with the same score is not a custom-format upgrade.
+
+Repack/Proper detection uses release-title markers, not a comparison proving that
+one release repairs another candidate. Codec and group neutrality removes those
+score preferences, but does not guarantee smallest-file-first selection: native
+ranking considers other criteria before proximity to preferred size.
 
 ## Build and validate
 
@@ -102,8 +115,10 @@ match-based format selections, score rules and size settings. An empty `match`
 applies to every profile; `language` and `variant` select source keys with a string
 or an array. Language keys also provide profile display prefixes; custom-format
 names, IDs and shared requirement values live in the source data.
-Configarr's YAML profiles are matched by name. Default scores still come from
-TRaSH custom formats and the German `score_set`, not a generator network fetch.
+Configarr's YAML profiles are matched by name. `profile_defaults.format_score`
+sets the explicit score for selected formats; matching `score_rules` override it.
+The shared upgrade cutoff is relative to the required-audio score. The generator
+does not fetch TRaSH data or emit an inherited `score_set`.
 
 Run the file-based generator with the .NET 10 SDK:
 

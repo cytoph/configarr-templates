@@ -13,21 +13,16 @@
   },
   "languages": {
     "German + Original": {
-      "upgrade_score": 35000,
-      "score_set": "german",
       "format_id": "configarr-audio-german-original",
       "format_name": "Required Audio: German + Original",
       "required_languages": ["German", "Original"]
     },
     "German": {
-      "upgrade_score": 35000,
-      "score_set": "german",
       "format_id": "configarr-audio-german",
       "format_name": "Required Audio: German",
       "required_languages": ["German"]
     },
     "English": {
-      "upgrade_score": 10000,
       "format_id": "configarr-audio-english",
       "format_name": "Required Audio: English",
       "required_languages": ["English"]
@@ -49,9 +44,11 @@
     }
   },
   "profile_defaults": {
+    "format_score": 0,
     "min_format_score": 0,
     "upgrade": {
       "allowed": true,
+      "until_score": 7,
       "min_format_score": 1
     },
     "quality_sort": "top"
@@ -163,24 +160,70 @@
       },
       "score_rules": [
         {
-          "formats": ["x265 (HD)"],
+          "formats": [
+            "x265 (HD)"
+          ],
           "match": {},
-          "score": 1500
+          "score": 0
         },
         {
-          "formats": ["German Microsized"],
+          "formats": [
+            "Line/Mic Dubbed",
+            "BR-DISK",
+            "LQ",
+            "LQ (Release Title)",
+            "3D",
+            "Extras",
+            "AV1"
+          ],
+          "match": { "language": "English" },
+          "score": -10000
+        },
+        {
+          "formats": [
+            "Line/Mic Dubbed",
+            "BR-DISK",
+            "LQ",
+            "LQ (Release Title)",
+            "3D",
+            "Extras",
+            "AV1",
+            "Not German or English",
+            "German LQ",
+            "German LQ (release title)"
+          ],
           "match": {
             "language": ["German + Original", "German"]
           },
-          "score": 0
+          "score": -35000
         },
         {
-          "formats": ["German 1080p Booster", "1080p", "720p"],
-          "match": {
-            "language": ["German + Original", "German"],
-            "variant": "Compact"
-          },
-          "score": 0
+          "formats": [
+            "Generated Dynamic HDR"
+          ],
+          "match": { "language": "English" },
+          "score": -10000
+        },
+        {
+          "formats": [
+            "Repack/Proper"
+          ],
+          "match": {},
+          "score": 5
+        },
+        {
+          "formats": [
+            "Repack2"
+          ],
+          "match": {},
+          "score": 6
+        },
+        {
+          "formats": [
+            "Repack3"
+          ],
+          "match": {},
+          "score": 7
         }
       ]
     },
@@ -273,24 +316,61 @@
       },
       "score_rules": [
         {
-          "formats": ["x265 (HD)"],
+          "formats": [
+            "x265 (HD)"
+          ],
           "match": {},
-          "score": 1500
+          "score": 0
         },
         {
-          "formats": ["German Microsized"],
+          "formats": [
+            "BR-DISK",
+            "LQ",
+            "LQ (Release Title)",
+            "Extras",
+            "AV1",
+            "Upscaled"
+          ],
+          "match": { "language": "English" },
+          "score": -10000
+        },
+        {
+          "formats": [
+            "BR-DISK",
+            "LQ",
+            "LQ (Release Title)",
+            "Extras",
+            "AV1",
+            "Upscaled",
+            "Not German or English",
+            "German LQ",
+            "German LQ (release title)"
+          ],
           "match": {
             "language": ["German + Original", "German"]
           },
-          "score": 0
+          "score": -35000
         },
         {
-          "formats": ["German 1080p Booster", "1080p", "720p"],
-          "match": {
-            "language": ["German + Original", "German"],
-            "variant": "Compact"
-          },
-          "score": 0
+          "formats": [
+            "Repack/Proper"
+          ],
+          "match": {},
+          "score": 5
+        },
+        {
+          "formats": [
+            "Repack v2"
+          ],
+          "match": {},
+          "score": 6
+        },
+        {
+          "formats": [
+            "Repack v3"
+          ],
+          "match": {},
+          "score": 7
         }
       ]
     }

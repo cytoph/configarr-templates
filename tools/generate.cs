@@ -8,6 +8,8 @@ using System.Text.Json;
 using YamlDotNet.RepresentationModel;
 using YamlDotNet.Serialization;
 
+using YamlMap = System.Collections.Generic.Dictionary<string, object>;
+
 const string SourceRelativePath = "source/profiles.json";
 const string OutputRelativePath = "build";
 
@@ -42,7 +44,7 @@ foreach (JsonProperty application in data.GetProperty("applications").EnumerateO
 
 static string SourceFile([CallerFilePath] string path = "") => path;
 
-static Dictionary<string, object> Build(JsonElement data, JsonElement settings)
+static YamlMap Build(JsonElement data, JsonElement settings)
 {
     JsonElement groups = data.GetProperty("quality_groups");
     JsonElement defaults = data.GetProperty("profile_defaults");
@@ -51,7 +53,7 @@ static Dictionary<string, object> Build(JsonElement data, JsonElement settings)
     int languageScore = policy.GetProperty("score").GetInt32();
     Dictionary<string, string> formatIds = settings.GetProperty("format_groups").EnumerateObject()
         .SelectMany(g => g.Value.EnumerateObject()).ToDictionary(p => p.Name, p => p.Value.GetString()!);
-    List<Dictionary<string, object>> profiles = [];
+    List<YamlMap> profiles = [];
     List<(string Language, string Variant, string Name)> selections = [];
     List<object> formats = [];
     List<object> definitions = [];
@@ -62,13 +64,13 @@ static Dictionary<string, object> Build(JsonElement data, JsonElement settings)
 
         foreach (string requirement in Strings(language.Value.GetProperty("required_languages")))
         {
-            specifications.Add(new Dictionary<string, object>
+            specifications.Add(new YamlMap
             {
                 ["name"] = requirement,
                 ["implementation"] = specificationDefaults.GetProperty("implementation").GetString()!,
                 ["required"] = specificationDefaults.GetProperty("required").GetBoolean(),
                 ["negate"] = specificationDefaults.GetProperty("negate").GetBoolean(),
-                ["fields"] = new Dictionary<string, object>
+                ["fields"] = new YamlMap
                 {
                     ["value"] = policy.GetProperty("requirements").GetProperty(requirement).GetProperty("value").GetInt32(),
                     ["exceptLanguage"] = specificationDefaults.GetProperty("exceptLanguage").GetBoolean(),
@@ -76,11 +78,11 @@ static Dictionary<string, object> Build(JsonElement data, JsonElement settings)
             });
         }
 
-        definitions.Add(new Dictionary<string, object>
+        definitions.Add(new YamlMap
         {
             ["trash_id"] = language.Value.GetProperty("format_id").GetString()!,
             ["name"] = language.Value.GetProperty("format_name").GetString()!,
-            ["trash_scores"] = new Dictionary<string, object> { ["default"] = languageScore },
+            ["trash_scores"] = new YamlMap { ["default"] = languageScore },
             ["includeCustomFormatWhenRenaming"] = policy.GetProperty("includeCustomFormatWhenRenaming").GetBoolean(),
             ["specifications"] = specifications,
         });
@@ -88,29 +90,27 @@ static Dictionary<string, object> Build(JsonElement data, JsonElement settings)
         foreach (JsonProperty variant in data.GetProperty("variants").EnumerateObject())
         {
             string name = $"[{language.Name}] {variant.Name}";
-            Dictionary<string, object> profile = new()
+            YamlMap profile = new()
             {
                 ["name"] = name,
                 ["min_format_score"] = languageScore + defaults.GetProperty("min_format_score").GetInt32(),
-                ["upgrade"] = new Dictionary<string, object>
+                ["upgrade"] = new YamlMap
                 {
                     ["allowed"] = defaults.GetProperty("upgrade").GetProperty("allowed").GetBoolean(),
                     ["until_quality"] = "Merged " + variant.Name,
-                    ["until_score"] = languageScore + language.Value.GetProperty("upgrade_score").GetInt32(),
+                    ["until_score"] = languageScore + defaults.GetProperty("upgrade").GetProperty("until_score").GetInt32(),
                     ["min_format_score"] = defaults.GetProperty("upgrade").GetProperty("min_format_score").GetInt32(),
                 },
-                ["qualities"] = (Dictionary<string, object>[])[new()
+                ["qualities"] = new[]
                 {
-                    ["name"] = "Merged " + variant.Name,
-                    ["qualities"] = Strings(variant.Value).SelectMany(group => Strings(groups.GetProperty(group))).ToArray(),
-                }],
+                    new YamlMap
+                    {
+                        ["name"] = "Merged " + variant.Name,
+                        ["qualities"] = Strings(variant.Value).SelectMany(group => Strings(groups.GetProperty(group))).ToArray(),
+                    },
+                },
                 ["quality_sort"] = defaults.GetProperty("quality_sort").GetString()!,
             };
-
-            if (language.Value.TryGetProperty("score_set", out JsonElement scoreSet))
-            {
-                profile["score_set"] = scoreSet.GetString()!;
-            }
 
             foreach (JsonProperty property in settings.GetProperty("profile_defaults").EnumerateObject())
             {
@@ -137,17 +137,24 @@ static Dictionary<string, object> Build(JsonElement data, JsonElement settings)
                 }
             }
 
-            formats.Add(new Dictionary<string, object>
+            formats.Add(new YamlMap
             {
                 ["trash_ids"] = identifiers.Values.ToArray(),
-                ["assign_scores_to"] = (Dictionary<string, object>[])[new() { ["name"] = name }],
+                ["assign_scores_to"] = new[]
+                {
+                    new YamlMap
+                    {
+                        ["name"] = name,
+                        ["score"] = defaults.GetProperty("format_score").GetInt32(),
+                    },
+                },
             });
         }
 
-        formats.Add(new Dictionary<string, object>
+        formats.Add(new YamlMap
         {
             ["trash_ids"] = (string[])[language.Value.GetProperty("format_id").GetString()!],
-            ["assign_scores_to"] = selections.Where(s => s.Language == language.Name).Select(s => new Dictionary<string, object>
+            ["assign_scores_to"] = selections.Where(s => s.Language == language.Name).Select(s => new YamlMap
             {
                 ["name"] = s.Name,
                 ["score"] = languageScore,
@@ -157,15 +164,15 @@ static Dictionary<string, object> Build(JsonElement data, JsonElement settings)
 
     foreach (JsonElement rule in settings.GetProperty("score_rules").EnumerateArray())
     {
-        Dictionary<string, object>[] assignments = selections
+        YamlMap[] assignments = selections
             .Where(profile => Matches(rule.GetProperty("match"), profile.Language, profile.Variant))
-            .Select(p => new Dictionary<string, object>
+            .Select(p => new YamlMap
             {
                 ["name"] = p.Name,
                 ["score"] = rule.GetProperty("score").GetInt32(),
             }).ToArray();
 
-        formats.Add(new Dictionary<string, object>
+        formats.Add(new YamlMap
         {
             ["trash_ids"] = Strings(rule.GetProperty("formats")).Select(f => formatIds[f]).ToArray(),
             ["assign_scores_to"] = assignments,
@@ -178,7 +185,7 @@ static Dictionary<string, object> Build(JsonElement data, JsonElement settings)
     {
         foreach (string name in Strings(groups.GetProperty(sizeGroup.Name)))
         {
-            Dictionary<string, object> size = new() { ["quality"] = name };
+            YamlMap size = new() { ["quality"] = name };
 
             foreach (JsonProperty property in sizeGroup.Value.EnumerateObject())
             {
@@ -189,12 +196,12 @@ static Dictionary<string, object> Build(JsonElement data, JsonElement settings)
         }
     }
 
-    return new Dictionary<string, object>
+    return new YamlMap
     {
         ["quality_profiles"] = profiles,
         ["customFormatDefinitions"] = definitions,
         ["custom_formats"] = formats,
-        ["quality_definition"] = new Dictionary<string, object> { ["qualities"] = sizes },
+        ["quality_definition"] = new YamlMap { ["qualities"] = sizes },
     };
 }
 
